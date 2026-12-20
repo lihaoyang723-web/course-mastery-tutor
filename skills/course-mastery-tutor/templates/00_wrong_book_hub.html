@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{COURSE_NAME}} · 跨模块错题集汇总</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-subtle: #f0f4f8;
+    --border: #d8e2ec;
+    --text: #102a43;
+    --text-muted: #486581;
+    --accent: #0b69a3;
+    --accent-soft: #e3f2fd;
+    --danger: #b42318;
+    --danger-soft: #fef3f2;
+    --warn: #9a6700;
+    --warn-soft: #fff8e1;
+    --ok: #067647;
+    --ok-soft: #ecfdf3;
+    --manual: #6941c6;
+    --manual-soft: #f4f3ff;
+    --shadow: 0 4px 16px rgba(16, 42, 67, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1520;
+      --surface: #15202e;
+      --surface-subtle: #1c2a3a;
+      --border: #2a3b4f;
+      --text: #e6edf5;
+      --text-muted: #9eb1c6;
+      --accent: #58b4ff;
+      --accent-soft: #132c44;
+      --danger: #ff7b72;
+      --danger-soft: #3a1a1d;
+      --warn: #f5b841;
+      --warn-soft: #362a10;
+      --ok: #6ee7b7;
+      --ok-soft: #113026;
+      --manual: #c4b5fd;
+      --manual-soft: #261d42;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1520;
+    --surface: #15202e;
+    --surface-subtle: #1c2a3a;
+    --border: #2a3b4f;
+    --text: #e6edf5;
+    --text-muted: #9eb1c6;
+    --accent: #58b4ff;
+    --accent-soft: #132c44;
+    --danger: #ff7b72;
+    --danger-soft: #3a1a1d;
+    --warn: #f5b841;
+    --warn-soft: #362a10;
+    --ok: #6ee7b7;
+    --ok-soft: #113026;
+    --manual: #c4b5fd;
+    --manual-soft: #261d42;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+  header.hub-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+  .stat-value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .stat-value.pending { color: var(--danger); }
+  .stat-value.manual { color: var(--manual); }
+  .stat-value.mastered { color: var(--ok); }
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select, button, textarea {
+    font-family: inherit;
+    font-size: 13px;
+  }
+  select {
+    background: var(--surface-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  button {
+    background: var(--surface-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover { border-color: var(--accent); }
+  button.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.btn-danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  }
+  button.btn-ok {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .banner.show { display: flex; }
+  .sync-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .sync-panel.show { display: block; }
+  .sync-panel textarea {
+    width: 100%;
+    min-height: 76px;
+    background: var(--surface-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  .toast {
+    display: none;
+    font-size: 12px;
+    color: var(--ok);
+    margin-left: 6px;
+  }
+  .toast.show { display: inline; }
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card.mastered { opacity: 0.78; }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .pill-module { background: var(--accent-soft); color: var(--accent); }
+  .pill-pending { background: var(--danger-soft); color: var(--danger); }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-manual { background: var(--manual-soft); color: var(--manual); }
+  .pill-count { background: var(--warn-soft); color: var(--warn); }
+  .card-title {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .block {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .block-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .block.wrong-ans {
+    background: var(--danger-soft);
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+  }
+  .block.wrong-ans .block-label { color: var(--danger); }
+  .block.neutral-ans .block-label { color: var(--manual); }
+  .block.correct-ans {
+    background: var(--ok-soft);
+    border-color: color-mix(in srgb, var(--ok) 35%, var(--border));
+  }
+  .block.correct-ans .block-label { color: var(--ok); }
+  .card-footer {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  body.blind-mode .answer-region,
+  .card.card-answers-hidden .answer-region {
+    display: none;
+  }
+  .blind-placeholder {
+    display: none;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  body.blind-mode .card .blind-placeholder,
+  .card.card-answers-hidden .blind-placeholder {
+    display: block;
+  }
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .code-hint {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    background: var(--surface-subtle);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hub-header">
+    <div class="header-top">
+      <div>
+        <h1>{{COURSE_NAME}} · 跨模块错题集汇总</h1>
+        <p class="subtitle">
+          离线自动同步（localStorage 键：<span class="code-hint" id="storageKeyLabel"></span>）· 支持跨标签实时刷新
+        </p>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()">切换深/浅色</button>
+        <button type="button" id="blindToggleBtn" onclick="toggleBlindMode()">隐藏答案与解析（盲刷模式）</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">累计条目</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待攻克</div>
+        <div class="stat-value pending" id="statPending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">手动收藏</div>
+        <div class="stat-value manual" id="statManual">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已掌握</div>
+        <div class="stat-value mastered" id="statMastered">0</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <select id="moduleFilter" onchange="render()">
+        <option value="ALL">全部模块</option>
+      </select>
+      <select id="statusFilter" onchange="render()">
+        <option value="ALL">全部状态</option>
+        <option value="PENDING">仅待攻克</option>
+        <option value="MANUAL">仅手动收藏</option>
+        <option value="MASTERED">已掌握</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" onclick="toggleSyncPanel()">备份码同步</button>
+      <button type="button" onclick="copyMarkdown()">复制全部 Markdown</button>
+      <button type="button" onclick="downloadMarkdown()">下载 错题本_导出.md</button>
+      <button type="button" class="btn-danger" onclick="clearAll()">一键清空</button>
+      <span class="toast" id="statusToast"></span>
+    </div>
+  </div>
+
+  <div class="banner" id="undoClearBanner">
+    <span id="undoClearText">已清空全部错题记录。</span>
+    <div class="toolbar-group">
+      <button type="button" class="btn-primary" onclick="undoClear()">撤销清空</button>
+      <button type="button" onclick="dismissUndo()">关闭</button>
+    </div>
+  </div>
+
+  <section class="sync-panel" id="syncPanel">
+    <div class="block-label">UTF-8 Base64 备份码导出 / 合并导入（跨浏览器或设备迁移）</div>
+    <div style="font-size: 12px; color: var(--text-muted);">
+      合并策略：按 <span class="code-hint">id</span> 去重，<code>wrongCount</code> 取 <code>Math.max</code>，<code>manual</code> 取逻辑或，保留较新时间戳与非空字段。
+    </div>
+    <textarea id="syncCodeBox" placeholder="点击“生成当前备份码”导出，或在此粘贴备份码后点击“合并导入”。"></textarea>
+    <div class="toolbar-group">
+      <button type="button" onclick="exportBackupCode()">生成当前备份码</button>
+      <button type="button" onclick="copyBackupCode()">复制备份码</button>
+      <button type="button" class="btn-primary" onclick="mergeImportBackupCode()">合并导入</button>
+      <button type="button" onclick="toggleSyncPanel()">收起</button>
+    </div>
+  </section>
+
+  <main class="card-list" id="cardList"></main>
+</div>
+
+<script>
+const WRONG_BOOK_KEY = '{{COURSE_KEY}}_wrong_book_v1';
+const THEME_KEY = '{{COURSE_KEY}}_quiz_theme';
+const COURSE_NAME = '{{COURSE_NAME}}';
+
+let blindMode = false;
+let hiddenCardIds = new Set();
+let lastClearBackup = null;
+let toastTimer = null;
+
+function escHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('statusToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function applyTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  const root = document.documentElement;
+  if (saved === 'dark' || saved === 'light') {
+    root.setAttribute('data-theme', saved);
+  } else {
+    root.removeAttribute('data-theme');
+  }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = current ? current === 'dark' : prefersDark;
+  const next = isDark ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme();
+}
+
+function readBook() {
+  try {
+    const raw = localStorage.getItem(WRONG_BOOK_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeBook(items) {
+  localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify(items));
+  render();
+}
+
+function formatNow() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function toggleBlindMode() {
+  blindMode = !blindMode;
+  document.body.classList.toggle('blind-mode', blindMode);
+  const btn = document.getElementById('blindToggleBtn');
+  btn.classList.toggle('active-toggle', blindMode);
+  btn.textContent = blindMode ? '显示答案与解析（退出盲刷）' : '隐藏答案与解析（盲刷模式）';
+}
+
+function toggleCardAnswers(id) {
+  if (hiddenCardIds.has(id)) {
+    hiddenCardIds.delete(id);
+  } else {
+    hiddenCardIds.add(id);
+  }
+  render();
+}
+
+function toggleMastered(id) {
+  const items = readBook();
+  const idx = items.findIndex((x) => x.id === id);
+  if (idx === -1) return;
+  items[idx].mastered = !items[idx].mastered;
+  items[idx].updatedAt = formatNow();
+  writeBook(items);
+  showToast(items[idx].mastered ? '已标为已掌握' : '已重标为待攻克');
+}
+
+function deleteItem(id) {
+  const items = readBook().filter((x) => x.id !== id);
+  hiddenCardIds.delete(id);
+  writeBook(items);
+  showToast('已删除条目');
+}
+
+function clearAll() {
+  const current = readBook();
+  if (current.length === 0) {
+    showToast('当前已为空');
+    return;
+  }
+  lastClearBackup = current;
+  localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify([]));
+  hiddenCardIds.clear();
+  document.getElementById('undoClearText').textContent = `已清空 ${current.length} 条错题记录。`;
+  document.getElementById('undoClearBanner').classList.add('show');
+  render();
+}
+
+function undoClear() {
+  if (!lastClearBackup) return;
+  localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify(lastClearBackup));
+  const count = lastClearBackup.length;
+  lastClearBackup = null;
+  document.getElementById('undoClearBanner').classList.remove('show');
+  render();
+  showToast(`已恢复 ${count} 条记录`);
+}
+
+function dismissUndo() {
+  lastClearBackup = null;
+  document.getElementById('undoClearBanner').classList.remove('show');
+}
+
+function toggleSyncPanel() {
+  document.getElementById('syncPanel').classList.toggle('show');
+}
+
+function encodeUtf8Base64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function decodeUtf8Base64(code) {
+  const binary = atob(code.trim());
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function exportBackupCode() {
+  const json = JSON.stringify(readBook());
+  document.getElementById('syncCodeBox').value = encodeUtf8Base64(json);
+  showToast('已生成备份码');
+}
+
+async function copyText(text, okMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+      return;
+    }
+  } catch (_) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(okMsg);
+  } catch (_) {
+    showToast('请手动选中复制');
+  }
+  document.body.removeChild(ta);
+}
+
+function copyBackupCode() {
+  const box = document.getElementById('syncCodeBox');
+  if (!box.value.trim()) exportBackupCode();
+  copyText(box.value.trim(), '已复制备份码');
+}
+
+function mergeItems(existing, incoming) {
+  const map = new Map();
+  for (const it of existing) {
+    if (it && it.id) map.set(it.id, { ...it });
+  }
+  for (const raw of incoming) {
+    if (!raw || !raw.id) continue;
+    const prev = map.get(raw.id);
+    if (!prev) {
+      map.set(raw.id, {
+        ...raw,
+        wrongCount: raw.wrongCount ?? 0,
+        manual: Boolean(raw.manual),
+        mastered: Boolean(raw.mastered)
+      });
+      continue;
+    }
+    const prevTime = String(prev.updatedAt || '');
+    const nextTime = String(raw.updatedAt || '');
+    const newer = nextTime >= prevTime ? raw : prev;
+    const older = newer === raw ? prev : raw;
+    map.set(raw.id, {
+      ...older,
+      ...newer,
+      prompt: newer.prompt || older.prompt || '',
+      userAns: newer.userAns || older.userAns || '',
+      correctAns: newer.correctAns || older.correctAns || '',
+      explanation: newer.explanation || older.explanation || '',
+      noteRef: newer.noteRef || older.noteRef || '',
+      wrongCount: Math.max(prev.wrongCount ?? 0, raw.wrongCount ?? 0),
+      manual: Boolean(prev.manual || raw.manual),
+      mastered: Boolean(newer.mastered)
+    });
+  }
+  return Array.from(map.values());
+}
+
+function mergeImportBackupCode() {
+  const code = document.getElementById('syncCodeBox').value.trim();
+  if (!code) {
+    showToast('请先粘贴备份码');
+    return;
+  }
+  try {
+    const decoded = JSON.parse(decodeUtf8Base64(code));
+    if (!Array.isArray(decoded)) {
+      showToast('备份码格式无效');
+      return;
+    }
+    const merged = mergeItems(readBook(), decoded);
+    writeBook(merged);
+    showToast(`合并完成，共 ${merged.length} 条`);
+  } catch (_) {
+    showToast('备份码解析失败');
+  }
+}
+
+function formatTags(it) {
+  const tags = [it.mastered ? '已掌握' : '待攻克'];
+  if (it.manual) tags.push('手动收藏');
+  const count = it.wrongCount ?? 0;
+  if (count > 0) tags.push(`错 ${count} 次`);
+  return tags.join('｜');
+}
+
+function buildMarkdown() {
+  const items = readBook();
+  const lines = [
+    `# ${COURSE_NAME} · 错题本导出`,
+    '',
+    `- 导出时间：${formatNow()}`,
+    `- 条目总数：${items.length}（待攻克 ${items.filter((x) => !x.mastered).length} / 已掌握 ${items.filter((x) => x.mastered).length}）`,
+    ''
+  ];
+  if (items.length === 0) {
+    lines.push('暂无记录。');
+    return lines.join('\n');
+  }
+  items.forEach((it, idx) => {
+    const count = it.wrongCount ?? 0;
+    const isCleanManual = count === 0 && Boolean(it.manual);
+    const ansLabel = isCleanManual ? '收藏时作答' : '我的错答';
+    lines.push(`## ${idx + 1}. [${it.qLabel || it.id}] ${it.title || '未命名条目'}`);
+    lines.push(`- 状态：${formatTags(it)}`);
+    if (it.module) lines.push(`- 模块：${it.module}`);
+    if (it.noteRef) lines.push(`- 对应笔记：${it.noteRef}`);
+    if (it.updatedAt) lines.push(`- 更新时间：${it.updatedAt}`);
+    if (it.prompt) lines.push('', `**题干**：${it.prompt}`);
+    if (it.userAns) lines.push('', `**${ansLabel}**：${it.userAns}`);
+    if (it.correctAns) lines.push('', `**参考答案**：${it.correctAns}`);
+    if (it.explanation) lines.push('', `**解析**：${it.explanation}`);
+    lines.push('', '---', '');
+  });
+  return lines.join('\n');
+}
+
+function copyMarkdown() {
+  copyText(buildMarkdown(), '已复制 Markdown');
+}
+
+function downloadMarkdown() {
+  const md = buildMarkdown();
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '错题本_导出.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('已下载 错题本_导出.md');
+}
+
+function syncModuleFilter(items) {
+  const sel = document.getElementById('moduleFilter');
+  const prev = sel.value || 'ALL';
+  const modules = Array.from(new Set(items.map((x) => x.module).filter(Boolean))).sort();
+  sel.innerHTML = '<option value="ALL">全部模块</option>' +
+    modules.map((m) => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join('');
+  sel.value = modules.includes(prev) ? prev : 'ALL';
+}
+
+function render() {
+  const items = readBook();
+  document.getElementById('storageKeyLabel').textContent = WRONG_BOOK_KEY;
+  document.getElementById('statTotal').textContent = items.length;
+  document.getElementById('statPending').textContent = items.filter((x) => !x.mastered).length;
+  document.getElementById('statManual').textContent = items.filter((x) => x.manual).length;
+  document.getElementById('statMastered').textContent = items.filter((x) => x.mastered).length;
+
+  syncModuleFilter(items);
+  const modFilter = document.getElementById('moduleFilter').value;
+  const statusFilter = document.getElementById('statusFilter').value;
+
+  const filtered = items.filter((it) => {
+    if (modFilter !== 'ALL' && it.module !== modFilter) return false;
+    if (statusFilter === 'PENDING' && it.mastered) return false;
+    if (statusFilter === 'MANUAL' && !it.manual) return false;
+    if (statusFilter === 'MASTERED' && !it.mastered) return false;
+    return true;
+  });
+
+  const list = document.getElementById('cardList');
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state">${items.length === 0 ? '暂无错题或收藏记录。在各模块验收练习中批改或点击“☆ 加入错题本”后会自动同步到这里。' : '当前筛选条件下没有匹配的条目。'}</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((it) => {
+    const count = it.wrongCount ?? 0;
+    const isCleanManual = count === 0 && Boolean(it.manual);
+    const ansLabel = isCleanManual ? '收藏时作答：' : '我的错答：';
+    const ansCls = isCleanManual ? 'neutral-ans' : 'wrong-ans';
+    const cardHidden = hiddenCardIds.has(it.id);
+    const pills = [
+      it.module ? `<span class="pill pill-module">${escHtml(it.module)}</span>` : '',
+      it.mastered ? '<span class="pill pill-ok">已掌握</span>' : '<span class="pill pill-pending">待攻克</span>',
+      it.manual ? '<span class="pill pill-manual">手动收藏</span>' : '',
+      count > 0 ? `<span class="pill pill-count">错 ${count} 次</span>` : ''
+    ].filter(Boolean).join('');
+
+    return `
+      <article class="card ${it.mastered ? 'mastered' : ''} ${cardHidden ? 'card-answers-hidden' : ''}" data-id="${escHtml(it.id)}">
+        <div class="card-head">
+          <div>
+            <div class="card-meta">
+              ${pills}
+              <span class="code-hint">${escHtml(it.qLabel || it.id)}</span>
+            </div>
+            <h2 class="card-title">${escHtml(it.title || '未命名条目')}</h2>
+          </div>
+          <div class="card-actions">
+            <button type="button" onclick="toggleCardAnswers('${escHtml(it.id)}')">${cardHidden ? '显示本题解析' : '隐藏本题解析'}</button>
+            <button type="button" class="btn-ok" onclick="toggleMastered('${escHtml(it.id)}')">${it.mastered ? '重标待攻克' : '标为已掌握'}</button>
+            <button type="button" class="btn-danger" onclick="deleteItem('${escHtml(it.id)}')">删除</button>
+          </div>
+        </div>
+        ${it.prompt ? `<div class="block"><div class="block-label">题干</div>${escHtml(it.prompt)}</div>` : ''}
+        ${it.userAns ? `<div class="block ${ansCls}"><div class="block-label">${ansLabel}</div>${escHtml(it.userAns)}</div>` : ''}
+        <div class="blind-placeholder">已隐藏答案与解析（盲刷模式）。</div>
+        ${it.correctAns ? `<div class="block correct-ans answer-region"><div class="block-label">参考答案</div>${escHtml(it.correctAns)}</div>` : ''}
+        ${it.explanation ? `<div class="block answer-region"><div class="block-label">解析</div>${escHtml(it.explanation)}</div>` : ''}
+        <div class="card-footer">
+          ${it.noteRef ? `<span>对应笔记：${escHtml(it.noteRef)}</span>` : ''}
+          ${it.updatedAt ? `<span>更新时间：${escHtml(it.updatedAt)}</span>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+window.addEventListener('storage', (e) => {
+  if (e.key === WRONG_BOOK_KEY) render();
+  if (e.key === THEME_KEY) applyTheme();
+});
+
+applyTheme();
+render();
+</script>
+</body>
+</html>
